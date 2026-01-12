@@ -19,15 +19,34 @@ public class MainServlet extends HttpServlet {
     PrintWriter printer;
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        ejbRequest.clearAllEntities();
-        insertInfo();
-
         printer = response.getWriter();
         response.setContentType("text/plain");
+
+        ejbRequest.clearAllEntities();
+        insertInfo();
+        updateTeamColors();
 
         getSomeInfo();
         getMoreInfo();
         removeInfo();
+    }
+
+    private void updateTeamColors() {
+        try {
+            ejbRequest.updateTeamColor("T1", "red");
+            ejbRequest.updateTeamColor("T2", "white-blue");
+            ejbRequest.updateTeamColor("T5", "green-black");
+            ejbRequest.updateTeamColor("T3", "white-red");
+            ejbRequest.updateTeamColor("T4", "red");
+            ejbRequest.updateTeamColor("T6", "green-black");
+            ejbRequest.updateTeamColor("T7", "red");
+            ejbRequest.updateTeamColor("T8", "white-red");
+            ejbRequest.updateTeamColor("T9", "white-red");
+            ejbRequest.updateTeamColor("T10", "white-blue");
+        } catch (Exception ex) {
+            printer.println("Caught an exception while updating team colors: " + ex.getClass() + " : " + ex.getMessage());
+            ex.printStackTrace(printer);
+        }
     }
 
     private void insertInfo() {
@@ -38,7 +57,6 @@ public class MainServlet extends HttpServlet {
             ejbRequest.createLeague(new LeagueDetails("L3", "Foothills", "Soccer"));
             ejbRequest.createLeague(new LeagueDetails("L4", "Alpine", "Snowboarding"));
 
-            // Teams
             ejbRequest.createTeamInLeague(new TeamDetails("T1", "Honey Bees", "Visalia"), "L1");
             ejbRequest.createTeamInLeague(new TeamDetails("T2", "Gophers", "Manteca"), "L1");
             ejbRequest.createTeamInLeague(new TeamDetails("T5", "Crows", "Orland"), "L1");
@@ -288,6 +306,11 @@ public class MainServlet extends HttpServlet {
             printDetailsList(sportList);
             printer.println();
 
+            printer.println("List all teams (with colors): ");
+            teamList = ejbRequest.getAllTeams();
+            printDetailsList(teamList);
+            printer.println();
+
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
             ex.printStackTrace(printer);
@@ -314,6 +337,5 @@ public class MainServlet extends HttpServlet {
         for (Object details : list) {
             printer.println(details.toString());
         }
-        printer.println();
     }
 }

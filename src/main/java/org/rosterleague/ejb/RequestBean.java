@@ -410,7 +410,6 @@ public class RequestBean implements Request, Serializable {
                 Join<Player, Team> team = player.join(Player_.teams);
                 Join<Team, League> league = team.join(Team_.league);
 
-                // set the where clause
                 cq.where(cb.equal(player.get(Player_.id), playerId));
                 cq.select(league.get(League_.sport)).distinct(true);
                 TypedQuery<String> q = em.createQuery(cq);
@@ -524,5 +523,38 @@ public class RequestBean implements Request, Serializable {
             detailsList.add(playerDetails);
         }
         return detailsList;
+    }
+
+    @Override
+    public void updateTeamColor(String teamId, String color) {
+        try {
+            Team team = em.find(Team.class, teamId);
+            if (team != null) {
+                team.setColor(color);
+                em.merge(team);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error updating team color", e);
+        }
+    }
+    @Override
+    public List<TeamDetails> getAllTeams() {
+        try {
+            TypedQuery<Team> query = em.createQuery("SELECT t FROM Team t", Team.class);
+            List<Team> teams = query.getResultList();
+
+            List<TeamDetails> teamDetailsList = new ArrayList<>();
+            for (Team team : teams) {
+                teamDetailsList.add(new TeamDetails(
+                        team.getId(),
+                        team.getName(),
+                        team.getCity(),
+                        team.getColor()
+                ));
+            }
+            return teamDetailsList;
+        } catch (Exception e) {
+            throw new RuntimeException("Error getting all teams", e);
+        }
     }
 }

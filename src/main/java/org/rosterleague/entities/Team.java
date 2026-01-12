@@ -34,6 +34,7 @@ public class Team implements Serializable {
     private String city;
     private Collection<Player> players;
     private League league;
+    private String color;
     
     /** Creates a new instance of Team */
     public Team() {
@@ -43,6 +44,22 @@ public class Team implements Serializable {
         this.id = id;
         this.name = name;
         this.city = city;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public Team(String id, String name, String city, League league, String color) {
+        this.id = id;
+        this.name = name;
+        this.city = city;
+        this.league = league;
+        this.color = color;
     }
 
     @Id

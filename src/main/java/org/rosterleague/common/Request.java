@@ -25,6 +25,10 @@ public interface Request {
 
     void dropPlayer(String playerId, String teamId);
 
+    void updateTeamColor(String teamId, String color);
+
+    List<TeamDetails> getAllTeams();
+
     List<PlayerDetails> getAllPlayers();
 
     LeagueDetails getLeague(String leagueId);

@@ -15,35 +15,65 @@ import java.io.Serial;
 import java.io.Serializable;
 
 
-public class TeamDetails implements Serializable {
-    @Serial
-    private static final long serialVersionUID = -1618941013515364318L;
-    private final String id;
-    private final String name;
-    private final String city;
-
-    public TeamDetails(String id, String name, String city) {
-
-        this.id = id;
-        this.name = name;
-        this.city = city;
-    }
+public class TeamDetails {
+    private String id;
+    private String name;
+    private String city;
+    private String color;
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {
         return name;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getCity() {
         return city;
     }
 
-    @Override
-    public String toString() {
-        return id + " " + name + " " + city;
+    public void setCity(String city) {
+        this.city = city;
     }
 
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    // Constructors
+    public TeamDetails(String id, String name, String city) {
+        this(id, name, city, null);
+    }
+
+    public TeamDetails(String id, String name, String city, String color) {
+        this.id = id;
+        this.name = name;
+        this.city = city;
+        this.color = color;
+    }
+
+    // Getters and setters
+
+    @Override
+    public String toString() {
+        return "TeamDetails{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", city='" + city + '\'' +
+                ", color='" + color + '\'' +
+                '}';
+    }
 }
